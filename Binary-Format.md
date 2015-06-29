@@ -4,7 +4,7 @@ This page contains some low level insights from studying the sources.
 
 Statements and Expressions
 --------------------------
-There are four different basic types:
+There are five different basic types:
 
 * **Stmt**
 * **Expr&lt;I32>**
