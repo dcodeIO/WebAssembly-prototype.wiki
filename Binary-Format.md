@@ -18,7 +18,7 @@ See also: [Expression/Statement distinction](https://github.com/WebAssembly/desi
 
 I'll refer to both statements and expressions as "statements" below.
 
-OpCodes
+[OpCodes](./Opcodes)
 -------
 As already noted, each basic type has its own set of opcodes. Opcodes are not unique between basic types, but unique in their basic type.
 
