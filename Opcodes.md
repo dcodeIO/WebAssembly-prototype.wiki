@@ -1,4 +1,4 @@
-All opcodes are encoded as a single byte and may include another value, the so called "imm". If an imm is present, the top most bit (0x80) is 1.
+All opcodes are encoded as a single byte. This byte may include both an opcode and a value, the so called "imm". If an imm is present, the top most bit (0x80) is 1.
 
 Stmt
 -----
