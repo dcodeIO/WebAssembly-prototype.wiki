@@ -10,7 +10,7 @@ The reader is a writable stream and as such emits what it processes as events, j
   Indicates that the constant section is being processes, emitting the number of constants in the assembly by type.
 
 * **constant** (constant:*Constant*, index:*number*)  
-  Indicates that constant has been processed, emitting it and its index in its respective pool.
+  Indicates that a constant has been processed, emitting it and its index in its respective pool.
 
 * **constantsEnd**  
   Indicates that processing of constant is complete.
