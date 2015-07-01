@@ -9,8 +9,8 @@ The reader is a writable stream and as such emits what it processes as events, j
 * **constants** (nI32:*number*, nF32:*number*, nF64:*number*)  
   Indicates that the constant section is being processes, emitting the number of constants in the assembly by type.
 
-* **constant** (type:*number*, value:*number*, index:*number*)  
-  Indicates that constant has been processed, emitting its type (one of types.Type), its value and its global index.
+* **constant** (constant:*Constant*, index:*number*)  
+  Indicates that constant has been processed, emitting it and its index in its respective pool.
 
 * **constantsEnd**  
   Indicates that processing of constant is complete.
