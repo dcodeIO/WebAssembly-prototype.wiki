@@ -7,7 +7,7 @@ The reader is a writable stream and as such emits what it processes as events, j
   Indicates that the header has been processes, emitting the pre-computed size that was present on the wire.
 
 * **constants** (nI32:*number*, nF32:*number*, nF64:*number*)  
-  Indicates that the constant section is being processes, emitting the number of constants in the assembly by type.
+  Indicates that the constant section is being processed, emitting the number of constants in the assembly by type.
 
 * **constant** (constant:*Constant*, index:*number*)  
   Indicates that a constant has been processed, emitting it and its index in its respective pool.
