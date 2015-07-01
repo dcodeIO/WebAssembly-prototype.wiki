@@ -69,11 +69,11 @@ The reader is a writable stream and as such emits what it processes as events, j
 * **functionDefinitionsEnd**  
   Indicates that processing of function definitions is complete.
 
-* **export** (export:DefaultExport|RecordExport)  
+* **export** (export:*DefaultExport*|*RecordExport*)  
   Indicates that the export section has been processed, emitting it.
 
 * **end** (assembly:*Assembly*)
   Indicates that the reader is complete, emitting the assembly.
 
-* **error** (error:Error)  
+* **error** (error:*Error*)  
   Indicates that an error has occurred, emitting it.
