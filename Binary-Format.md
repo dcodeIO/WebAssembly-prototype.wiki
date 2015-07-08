@@ -24,6 +24,4 @@ As already noted, each basic type has its own set of opcodes. Opcodes are not un
 
 Operands
 --------
-Operands are either integer values (specifying an index, offset, type etc.) or other statements. While the number of operands is defined by the opcode, some statements may contain a variable amount, described by a leading integer value.
-
-tbc
+Operands are either integer values (specifying an index, offset, type etc.), another statement or a reflection type. All operands but numbers derive from `stmt.BaseOperand`. While the number of operands is defined by the opcode, some statements may contain a variable amount, described by a leading integer value.
