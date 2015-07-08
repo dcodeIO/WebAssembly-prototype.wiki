@@ -9,18 +9,18 @@ Stmt
 |------|------|----------|-------------
 | **SetLoc** | 0 | SetLocal | opcode + local variable index + Expr&lt;local variable type&gt;
 | **SetGlo** | 1 | SetGlobal | opcode + global variable index + Expr&lt;global variable type&gt;
-| **I32Store8** | 2 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> value
-| **I32StoreOff8** | 3 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset + Expr<I32> value
-| **I32Store16** | 4 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> value
-| **I32StoreOff16** | 5 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset + Expr<I32> value
-| **I32Store32** | 6 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> value
-| **I32StoreOff32** | 7 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset + Expr<I32> value
-| **F32Store** | 8 | StoreF32 | opcode + Expr&lt;I32&gt; F32 heap index + Expr<F32> value
-| **F32StoreOff** | 9 | StoreWithOffsetF32 | opcode + Expr&lt;I32&gt; F32 heap index + Expr<I32> heap offset + Expr<F32> value
-| **F64Store** | 10 | StoreF64 | opcode + Expr&lt;I32&gt; F64 heap index + Expr<F64> value
-| **F64StoreOff** | 11 | StoreWithOffsetF64 | opcode + Expr&lt;I32&gt; F64 heap index + Expr<I32> heap offset + Expr<F64> value
+| **I32Store8** | 2 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; value
+| **I32StoreOff8** | 3 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; heap offset + Expr&lt;I32&gt; value
+| **I32Store16** | 4 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; value
+| **I32StoreOff16** | 5 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; heap offset + Expr&lt;I32&gt; value
+| **I32Store32** | 6 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; value
+| **I32StoreOff32** | 7 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; heap offset + Expr&lt;I32&gt; value
+| **F32Store** | 8 | StoreF32 | opcode + Expr&lt;I32&gt; F32 heap index + Expr&lt;F32&gt; value
+| **F32StoreOff** | 9 | StoreWithOffsetF32 | opcode + Expr&lt;I32&gt; F32 heap index + Expr&lt;I32&gt; heap offset + Expr&lt;F32&gt; value
+| **F64Store** | 10 | StoreF64 | opcode + Expr&lt;I32&gt; F64 heap index + Expr&lt;F64&gt; value
+| **F64StoreOff** | 11 | StoreWithOffsetF64 | opcode + Expr&lt;I32&gt; F64 heap index + Expr&lt;I32&gt; heap offset + Expr&lt;F64&gt; value
 | **CallInt** | 12 | CallInternal | opcode + varint function declaration index + Expr&lt;argument type&gt; for each argument
-| **CallInd** | 13 | CallIndirect | opcode + varint function pointer table index + Expr&lt;I32&gt; element index + Expr<argument type> for each argument
+| **CallInd** | 13 | CallIndirect | opcode + varint function pointer table index + Expr&lt;I32&gt; element index + Expr&lt;argument type&gt; for each argument
 | **CallImp** | 14 | CallImport | opcode + varint function import signature index + Expr&lt;argument type&gt; for each argument
 | **Ret** | 15 | Return | opcode [ + Expr&lt;function return type&gt; if function return type is not void ]
 | **Block** | 16 | Block | opcode + varint count + count * Stmt
@@ -56,67 +56,67 @@ Expr&lt;I32&gt;
 | **SetLoc** | 4 | SetLocalI32 | opcode + local I32 variable index + Expr&lt;I32&gt;
 | **SetGlo** | 5 | SetGlobalI32 | opcode + global I32 variable index + Expr&lt;I32&gt;
 | **SLoad8** | 6 | LoadI | opcode + Expr&lt;I32&gt; type-specific heap index
-| **SLoadOff8** | 7 | LoadWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset
+| **SLoadOff8** | 7 | LoadWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; heap offset
 | **ULoad8** | 8 | LoadI | opcode + Expr&lt;I32&gt; type-specific heap index
-| **ULoadOff8** | 9 | LoadWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset
+| **ULoadOff8** | 9 | LoadWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; heap offset
 | **SLoad16** | 10 | LoadI | opcode + Expr&lt;I32&gt; type-specific heap index
-| **SLoadOff16** | 11 | LoadWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset
+| **SLoadOff16** | 11 | LoadWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; heap offset
 | **ULoad16** | 12 | LoadI | opcode + Expr&lt;I32&gt; type-specific heap index
-| **ULoadOff16** | 13 | LoadWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset
+| **ULoadOff16** | 13 | LoadWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; heap offset
 | **Load32** | 14 | LoadI | opcode + Expr&lt;I32&gt; type-specific heap index
-| **LoadOff32** | 15 | LoadWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset
-| **Store8** | 16 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> value
-| **StoreOff8** | 17 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset + Expr<I32> value
-| **Store16** | 18 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> value
-| **StoreOff16** | 19 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset + Expr<I32> value
-| **Store32** | 20 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> value
-| **StoreOff32** | 21 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset + Expr<I32> value
+| **LoadOff32** | 15 | LoadWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; heap offset
+| **Store8** | 16 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; value
+| **StoreOff8** | 17 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; heap offset + Expr&lt;I32&gt; value
+| **Store16** | 18 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; value
+| **StoreOff16** | 19 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; heap offset + Expr&lt;I32&gt; value
+| **Store32** | 20 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; value
+| **StoreOff32** | 21 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr&lt;I32&gt; heap offset + Expr&lt;I32&gt; value
 | **CallInt** | 22 | CallInternalI32 | opcode + varint function declaration index + Expr&lt;argument type&gt; for each argument
-| **CallInd** | 23 | CallIndirectI32 | opcode + varint function pointer table index + Expr&lt;I32&gt; element index + Expr<argument type> for each argument
+| **CallInd** | 23 | CallIndirectI32 | opcode + varint function pointer table index + Expr&lt;I32&gt; element index + Expr&lt;argument type&gt; for each argument
 | **CallImp** | 24 | CallImportI32 | opcode + varint function import signature index + Expr&lt;argument type&gt; for each argument
-| **Cond** | 25 | ConditionalI32 | opcode + Expr&lt;I32&gt; condition + Expr<I32> then + Expr<I32> else
-| **Comma** | 26 | CommaI32 | opcode + byte return type + Expr&lt;return type&gt; + Expr<I32>
+| **Cond** | 25 | ConditionalI32 | opcode + Expr&lt;I32&gt; condition + Expr&lt;I32&gt; then + Expr&lt;I32&gt; else
+| **Comma** | 26 | CommaI32 | opcode + byte return type + Expr&lt;return type&gt; + Expr&lt;I32&gt;
 | **FromF32** | 27 | UnaryF32 | opcode + Expr&lt;F32&gt;
 | **FromF64** | 28 | UnaryF64 | opcode + Expr&lt;F64&gt;
 | **Neg** | 29 | UnaryI32 | opcode + Expr&lt;I32&gt;
-| **Add** | 30 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **Sub** | 31 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **Mul** | 32 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **SDiv** | 33 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **UDiv** | 34 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **SMod** | 35 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **UMod** | 36 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **Add** | 30 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **Sub** | 31 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **Mul** | 32 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **SDiv** | 33 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **UDiv** | 34 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **SMod** | 35 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **UMod** | 36 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
 | **BitNot** | 37 | UnaryI32 | opcode + Expr&lt;I32&gt;
-| **BitOr** | 38 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **BitAnd** | 39 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **BitXor** | 40 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **Lsh** | 41 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **ArithRsh** | 42 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **LogicRsh** | 43 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **BitOr** | 38 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **BitAnd** | 39 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **BitXor** | 40 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **Lsh** | 41 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **ArithRsh** | 42 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **LogicRsh** | 43 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
 | **Clz** | 44 | UnaryI32 | opcode + Expr&lt;I32&gt;
 | **LogicNot** | 45 | UnaryI32 | opcode + Expr&lt;I32&gt;
-| **EqI32** | 46 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **EqF32** | 47 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
-| **EqF64** | 48 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
-| **NEqI32** | 49 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **NEqF32** | 50 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
-| **NEqF64** | 51 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
-| **SLeThI32** | 52 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **ULeThI32** | 53 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **LeThF32** | 54 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
-| **LeThF64** | 55 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
-| **SLeEqI32** | 56 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **ULeEqI32** | 57 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **LeEqF32** | 58 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
-| **LeEqF64** | 59 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
-| **SGrThI32** | 60 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **UGrThI32** | 61 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **GrThF32** | 62 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
-| **GrThF64** | 63 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
-| **SGrEqI32** | 64 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **UGrEqI32** | 65 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
-| **GrEqF32** | 66 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
-| **GrEqF64** | 67 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+| **EqI32** | 46 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **EqF32** | 47 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr&lt;F32&gt;
+| **EqF64** | 48 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr&lt;F64&gt;
+| **NEqI32** | 49 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **NEqF32** | 50 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr&lt;F32&gt;
+| **NEqF64** | 51 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr&lt;F64&gt;
+| **SLeThI32** | 52 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **ULeThI32** | 53 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **LeThF32** | 54 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr&lt;F32&gt;
+| **LeThF64** | 55 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr&lt;F64&gt;
+| **SLeEqI32** | 56 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **ULeEqI32** | 57 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **LeEqF32** | 58 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr&lt;F32&gt;
+| **LeEqF64** | 59 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr&lt;F64&gt;
+| **SGrThI32** | 60 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **UGrThI32** | 61 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **GrThF32** | 62 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr&lt;F32&gt;
+| **GrThF64** | 63 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr&lt;F64&gt;
+| **SGrEqI32** | 64 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **UGrEqI32** | 65 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr&lt;I32&gt;
+| **GrEqF32** | 66 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr&lt;F32&gt;
+| **GrEqF64** | 67 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr&lt;F64&gt;
 | **SMin** | 68 | MultiaryI32 | opcode + varint count + count * Expr&lt;I32&gt;
 | **UMin** | 69 | MultiaryI32 | opcode + varint count + count * Expr&lt;I32&gt;
 | **SMax** | 70 | MultiaryI32 | opcode + varint count + count * Expr&lt;I32&gt;
@@ -145,21 +145,21 @@ Expr&lt;F32&gt;
 | **SetLoc** | 4 | SetLocalF32 | opcode + local F32 variable index + Expr&lt;F32&gt;
 | **SetGlo** | 5 | SetGlobalF32 | opcode + global F32 variable index + Expr&lt;F32&gt;
 | **Load** | 6 | LoadF32 | opcode + Expr&lt;I32&gt; F32 heap index
-| **LoadOff** | 7 | LoadWithOffsetF32 | opcode + Expr&lt;I32&gt; F32 heap index + Expr<I32> heap offset
-| **Store** | 8 | StoreF32 | opcode + Expr&lt;I32&gt; F32 heap index + Expr<F32> value
-| **StoreOff** | 9 | StoreWithOffsetF32 | opcode + Expr&lt;I32&gt; F32 heap index + Expr<I32> heap offset + Expr<F32> value
+| **LoadOff** | 7 | LoadWithOffsetF32 | opcode + Expr&lt;I32&gt; F32 heap index + Expr&lt;I32&gt; heap offset
+| **Store** | 8 | StoreF32 | opcode + Expr&lt;I32&gt; F32 heap index + Expr&lt;F32&gt; value
+| **StoreOff** | 9 | StoreWithOffsetF32 | opcode + Expr&lt;I32&gt; F32 heap index + Expr&lt;I32&gt; heap offset + Expr&lt;F32&gt; value
 | **CallInt** | 10 | CallInternalF32 | opcode + varint function declaration index + Expr&lt;argument type&gt; for each argument
-| **CallInd** | 11 | CallIndirectF32 | opcode + varint function pointer table index + Expr&lt;I32&gt; element index + Expr<argument type> for each argument
-| **Cond** | 12 | ConditionalF32 | opcode + Expr&lt;I32&gt; condition + Expr<F32> then + Expr<F32> else
-| **Comma** | 13 | CommaF32 | opcode + byte return type + Expr&lt;return type&gt; + Expr<F32>
+| **CallInd** | 11 | CallIndirectF32 | opcode + varint function pointer table index + Expr&lt;I32&gt; element index + Expr&lt;argument type&gt; for each argument
+| **Cond** | 12 | ConditionalF32 | opcode + Expr&lt;I32&gt; condition + Expr&lt;F32&gt; then + Expr&lt;F32&gt; else
+| **Comma** | 13 | CommaF32 | opcode + byte return type + Expr&lt;return type&gt; + Expr&lt;F32&gt;
 | **FromS32** | 14 | UnaryI32 | opcode + Expr&lt;I32&gt;
 | **FromU32** | 15 | UnaryI32 | opcode + Expr&lt;I32&gt;
 | **FromF64** | 16 | UnaryF64 | opcode + Expr&lt;F64&gt;
 | **Neg** | 17 | UnaryF32 | opcode + Expr&lt;F32&gt;
-| **Add** | 18 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
-| **Sub** | 19 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
-| **Mul** | 20 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
-| **Div** | 21 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
+| **Add** | 18 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr&lt;F32&gt;
+| **Sub** | 19 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr&lt;F32&gt;
+| **Mul** | 20 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr&lt;F32&gt;
+| **Div** | 21 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr&lt;F32&gt;
 | **Abs** | 22 | UnaryF32 | opcode + Expr&lt;F32&gt;
 | **Ceil** | 23 | UnaryF32 | opcode + Expr&lt;F32&gt;
 | **Floor** | 24 | UnaryF32 | opcode + Expr&lt;F32&gt;
@@ -186,23 +186,23 @@ Expr&lt;F64&gt;
 | **SetLoc** | 4 | SetLocalF64 | opcode + local F64 variable index + Expr&lt;F64&gt;
 | **SetGlo** | 5 | SetGlobalF64 | opcode + global F64 variable index + Expr&lt;F64&gt;
 | **Load** | 6 | LoadF64 | opcode + Expr&lt;I32&gt; F64 heap index
-| **LoadOff** | 7 | LoadWithOffsetF64 | opcode + Expr&lt;I32&gt; F64 heap index + Expr<I32> heap offset
-| **Store** | 8 | StoreF64 | opcode + Expr&lt;I32&gt; F64 heap index + Expr<F64> value
-| **StoreOff** | 9 | StoreWithOffsetF64 | opcode + Expr&lt;I32&gt; F64 heap index + Expr<I32> heap offset + Expr<F64> value
+| **LoadOff** | 7 | LoadWithOffsetF64 | opcode + Expr&lt;I32&gt; F64 heap index + Expr&lt;I32&gt; heap offset
+| **Store** | 8 | StoreF64 | opcode + Expr&lt;I32&gt; F64 heap index + Expr&lt;F64&gt; value
+| **StoreOff** | 9 | StoreWithOffsetF64 | opcode + Expr&lt;I32&gt; F64 heap index + Expr&lt;I32&gt; heap offset + Expr&lt;F64&gt; value
 | **CallInt** | 10 | CallInternalF64 | opcode + varint function declaration index + Expr&lt;argument type&gt; for each argument
-| **CallInd** | 11 | CallIndirectF64 | opcode + varint function pointer table index + Expr&lt;I32&gt; element index + Expr<argument type> for each argument
+| **CallInd** | 11 | CallIndirectF64 | opcode + varint function pointer table index + Expr&lt;I32&gt; element index + Expr&lt;argument type&gt; for each argument
 | **CallImp** | 12 | CallImportF64 | opcode + varint function import signature index + Expr&lt;argument type&gt; for each argument
-| **Cond** | 13 | ConditionalF64 | opcode + Expr&lt;I32&gt; condition + Expr<F64> then + Expr<F64> else
-| **Comma** | 14 | CommaF64 | opcode + byte return type + Expr&lt;return type&gt; + Expr<F64>
+| **Cond** | 13 | ConditionalF64 | opcode + Expr&lt;I32&gt; condition + Expr&lt;F64&gt; then + Expr&lt;F64&gt; else
+| **Comma** | 14 | CommaF64 | opcode + byte return type + Expr&lt;return type&gt; + Expr&lt;F64&gt;
 | **FromS32** | 15 | UnaryI32 | opcode + Expr&lt;I32&gt;
 | **FromU32** | 16 | UnaryI32 | opcode + Expr&lt;I32&gt;
 | **FromF32** | 17 | UnaryF32 | opcode + Expr&lt;F32&gt;
 | **Neg** | 18 | UnaryF64 | opcode + Expr&lt;F64&gt;
-| **Add** | 19 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
-| **Sub** | 20 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
-| **Mul** | 21 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
-| **Div** | 22 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
-| **Mod** | 23 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+| **Add** | 19 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr&lt;F64&gt;
+| **Sub** | 20 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr&lt;F64&gt;
+| **Mul** | 21 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr&lt;F64&gt;
+| **Div** | 22 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr&lt;F64&gt;
+| **Mod** | 23 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr&lt;F64&gt;
 | **Min** | 24 | MultiaryF64 | opcode + varint count + count * Expr&lt;F64&gt;
 | **Max** | 25 | MultiaryF64 | opcode + varint count + count * Expr&lt;F64&gt;
 | **Abs** | 26 | UnaryF64 | opcode + Expr&lt;F64&gt;
@@ -215,10 +215,10 @@ Expr&lt;F64&gt;
 | **ACos** | 33 | UnaryF64 | opcode + Expr&lt;F64&gt;
 | **ASin** | 34 | UnaryF64 | opcode + Expr&lt;F64&gt;
 | **ATan** | 35 | UnaryF64 | opcode + Expr&lt;F64&gt;
-| **ATan2** | 36 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+| **ATan2** | 36 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr&lt;F64&gt;
 | **Exp** | 37 | UnaryF64 | opcode + Expr&lt;F64&gt;
 | **Ln** | 38 | UnaryF64 | opcode + Expr&lt;F64&gt;
-| **Pow** | 39 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+| **Pow** | 39 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr&lt;F64&gt;
 
 ### Opcode with Imm
 
@@ -235,5 +235,5 @@ Expr&lt;Void&gt;
 | Name | Code | Behavior | Description
 |------|------|----------|-------------
 | **CallInt** | 0 | CallInternalVoid | opcode + varint function declaration index + Expr&lt;argument type&gt; for each argument
-| **CallInd** | 1 | CallIndirectVoid | opcode + varint function pointer table index + Expr&lt;I32&gt; element index + Expr<argument type> for each argument
+| **CallInd** | 1 | CallIndirectVoid | opcode + varint function pointer table index + Expr&lt;I32&gt; element index + Expr&lt;argument type&gt; for each argument
 | **CallImp** | 2 | CallImportVoid | opcode + varint function import signature index + Expr&lt;argument type&gt; for each argument
