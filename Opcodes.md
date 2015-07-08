@@ -237,3 +237,17 @@ Expr&lt;Void&gt;
 | **CallInt** | 0 | CallInternalVoid | opcode + varint function declaration index + Expr&lt;argument type&gt; for each argument
 | **CallInd** | 1 | CallIndirectVoid | opcode + varint function pointer table index + Expr&lt;I32&gt; element index + Expr&lt;argument type&gt; for each argument
 | **CallImp** | 2 | CallImportVoid | opcode + varint function import signature index + Expr&lt;argument type&gt; for each argument
+
+SwitchCase
+-----
+
+### Opcode without Imm
+
+| Name | Code | Behavior | Description
+|------|------|----------|-------------
+| **Case0** | 0 | SwitchCase0 | opcode + signed varint label
+| **Case1** | 1 | SwitchCase1 | opcode + signed varint label + Stmt
+| **CaseN** | 2 | SwitchCaseN | opcode + signed varint label + varint count + count * Stmt
+| **Default0** | 3 | SwitchDefault0 | opcode only
+| **Default1** | 4 | SwitchDefault1 | opcode + Stmt
+| **DefaultN** | 5 | SwitchDefaultN | opcode + varint count + count * Stmt
