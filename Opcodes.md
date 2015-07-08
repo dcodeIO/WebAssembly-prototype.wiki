@@ -1,5 +1,7 @@
 All opcodes are encoded as a single byte. This byte may include both an opcode and a value, the so called "imm". If an imm is present, the top most bit (0x80) is 1.
 
+**Please note:** Opcodes mentioned in this document are based on the polyfill prototype and does not reflect the final binary format, which hasn't been drafted yet.
+
 Stmt
 -----
 
