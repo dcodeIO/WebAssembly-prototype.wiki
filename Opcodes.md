@@ -3,403 +3,237 @@ All opcodes are encoded as a single byte. This byte may include both an opcode a
 Stmt
 -----
 
-### Opcode only
+### Opcode without Imm
 
-* **SetLoc** = 0
-   
-* **SetGlo** = 1
-   
-* **I32Store8** = 2
-   
-* **I32StoreOff8** = 3
-   
-* **I32Store16** = 4
-   
-* **I32StoreOff16** = 5
-   
-* **I32Store32** = 6
-   
-* **I32StoreOff32** = 7
-   
-* **F32Store** = 8
-   
-* **F32StoreOff** = 9
-   
-* **F64Store** = 10
-   
-* **F64StoreOff** = 11
-   
-* **CallInt** = 12
-   
-* **CallInd** = 13
-   
-* **CallImp** = 14
-   
-* **Ret** = 15
-   
-* **Block** = 16
-   
-* **IfThen** = 17
-   
-* **IfElse** = 18
-   
-* **While** = 19
-   
-* **Do** = 20
-   
-* **Label** = 21
-   
-* **Break** = 22
-   
-* **BreakLabel** = 23
-   
-* **Continue** = 24
-   
-* **ContinueLabel** = 25
-   
-* **Switch** = 26
-   
+| Name | Code | Behavior | Description
+|------|------|----------|-------------
+| **SetLoc** | 0 | SetLocal | opcode + local variable index + Expr&lt;local variable type&gt;
+| **SetGlo** | 1 | SetGlobal | opcode + global variable index + Expr&lt;global variable type&gt;
+| **I32Store8** | 2 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> value
+| **I32StoreOff8** | 3 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset + Expr<I32> value
+| **I32Store16** | 4 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> value
+| **I32StoreOff16** | 5 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset + Expr<I32> value
+| **I32Store32** | 6 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> value
+| **I32StoreOff32** | 7 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset + Expr<I32> value
+| **F32Store** | 8 | StoreF32 | opcode + Expr&lt;I32&gt; F32 heap index + Expr<F32> value
+| **F32StoreOff** | 9 | StoreWithOffsetF32 | opcode + Expr&lt;I32&gt; F32 heap index + Expr<I32> heap offset + Expr<F32> value
+| **F64Store** | 10 | StoreF64 | opcode + Expr&lt;I32&gt; F64 heap index + Expr<F64> value
+| **F64StoreOff** | 11 | StoreWithOffsetF64 | opcode + Expr&lt;I32&gt; F64 heap index + Expr<I32> heap offset + Expr<F64> value
+| **CallInt** | 12 | CallInternal | opcode + varint function declaration index + Expr&lt;argument type&gt; for each argument
+| **CallInd** | 13 | CallIndirect | opcode + varint function pointer table index + Expr&lt;I32&gt; element index + Expr<argument type> for each argument
+| **CallImp** | 14 | CallImport | opcode + varint function import signature index + Expr&lt;argument type&gt; for each argument
+| **Ret** | 15 | Return | opcode [ + Expr&lt;function return type&gt; if function return type is not void ]
+| **Block** | 16 | Block | opcode + varint count + count * Stmt
+| **IfThen** | 17 | IfThen | opcode + Expr&lt;I32&gt; condition + Stmt then
+| **IfElse** | 18 | IfElse | opcode + Expr&lt;I32&gt; condition + Stmt then + Stmt else
+| **While** | 19 | While | opcode + Expr&lt;I32&gt; condition + Stmt body
+| **Do** | 20 | Do | opcode + Stmt body + Expr&lt;I32&gt; condition
+| **Label** | 21 | Label | opcode + Stmt body
+| **Break** | 22 | Break | opcode only
+| **BreakLabel** | 23 | BreakLabel | opcode + label index
+| **Continue** | 24 | Continue | opcode only
+| **ContinueLabel** | 25 | ContinueLabel | opcode + label index
+| **Switch** | 26 | Switch | opcode + varint cases + cases * SwitchCase
+
 ### Opcode with Imm
 
-* **SetLoc** = 0
-   
-* **SetGlo** = 1
-   
-* **Reserved1** = 2
-   
-* **Reserved2** = 3
-   
+| Name | Code | Behavior | Description
+|------|------|----------|-------------
+| **SetLoc** | 0 | SetLocal | opcode + local variable index + Expr&lt;local variable type&gt;
+| **SetGlo** | 1 | SetGlobal | opcode + global variable index + Expr&lt;global variable type&gt;
+
 Expr&lt;I32&gt;
 -----
 
-### Opcode only
+### Opcode without Imm
 
-* **LitPool** = 0
-   
-* **LitImm** = 1
-   
-* **GetLoc** = 2
-   
-* **GetGlo** = 3
-   
-* **SetLoc** = 4
-   
-* **SetGlo** = 5
-   
-* **SLoad8** = 6
-   
-* **SLoadOff8** = 7
-   
-* **ULoad8** = 8
-   
-* **ULoadOff8** = 9
-   
-* **SLoad16** = 10
-   
-* **SLoadOff16** = 11
-   
-* **ULoad16** = 12
-   
-* **ULoadOff16** = 13
-   
-* **Load32** = 14
-   
-* **LoadOff32** = 15
-   
-* **Store8** = 16
-   
-* **StoreOff8** = 17
-   
-* **Store16** = 18
-   
-* **StoreOff16** = 19
-   
-* **Store32** = 20
-   
-* **StoreOff32** = 21
-   
-* **CallInt** = 22
-   
-* **CallInd** = 23
-   
-* **CallImp** = 24
-   
-* **Cond** = 25
-   
-* **Comma** = 26
-   
-* **FromF32** = 27
-   
-* **FromF64** = 28
-   
-* **Neg** = 29
-   
-* **Add** = 30
-   
-* **Sub** = 31
-   
-* **Mul** = 32
-   
-* **SDiv** = 33
-   
-* **UDiv** = 34
-   
-* **SMod** = 35
-   
-* **UMod** = 36
-   
-* **BitNot** = 37
-   
-* **BitOr** = 38
-   
-* **BitAnd** = 39
-   
-* **BitXor** = 40
-   
-* **Lsh** = 41
-   
-* **ArithRsh** = 42
-   
-* **LogicRsh** = 43
-   
-* **Clz** = 44
-   
-* **LogicNot** = 45
-   
-* **EqI32** = 46
-   
-* **EqF32** = 47
-   
-* **EqF64** = 48
-   
-* **NEqI32** = 49
-   
-* **NEqF32** = 50
-   
-* **NEqF64** = 51
-   
-* **SLeThI32** = 52
-   
-* **ULeThI32** = 53
-   
-* **LeThF32** = 54
-   
-* **LeThF64** = 55
-   
-* **SLeEqI32** = 56
-   
-* **ULeEqI32** = 57
-   
-* **LeEqF32** = 58
-   
-* **LeEqF64** = 59
-   
-* **SGrThI32** = 60
-   
-* **UGrThI32** = 61
-   
-* **GrThF32** = 62
-   
-* **GrThF64** = 63
-   
-* **SGrEqI32** = 64
-   
-* **UGrEqI32** = 65
-   
-* **GrEqF32** = 66
-   
-* **GrEqF64** = 67
-   
-* **SMin** = 68
-   
-* **UMin** = 69
-   
-* **SMax** = 70
-   
-* **UMax** = 71
-   
-* **Abs** = 72
-   
+| Name | Code | Behavior | Description
+|------|------|----------|-------------
+| **LitPool** | 0 | ConstantI32 | opcode + I32 constant index
+| **LitImm** | 1 | LiteralI32 | opcode + varint/imm value
+| **GetLoc** | 2 | GetLocalI32 | opcode + local I32 variable index
+| **GetGlo** | 3 | GetGlobalI32 | opcode + global I32 variable index
+| **SetLoc** | 4 | SetLocalI32 | opcode + local I32 variable index + Expr&lt;I32&gt;
+| **SetGlo** | 5 | SetGlobalI32 | opcode + global I32 variable index + Expr&lt;I32&gt;
+| **SLoad8** | 6 | LoadI | opcode + Expr&lt;I32&gt; type-specific heap index
+| **SLoadOff8** | 7 | LoadWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset
+| **ULoad8** | 8 | LoadI | opcode + Expr&lt;I32&gt; type-specific heap index
+| **ULoadOff8** | 9 | LoadWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset
+| **SLoad16** | 10 | LoadI | opcode + Expr&lt;I32&gt; type-specific heap index
+| **SLoadOff16** | 11 | LoadWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset
+| **ULoad16** | 12 | LoadI | opcode + Expr&lt;I32&gt; type-specific heap index
+| **ULoadOff16** | 13 | LoadWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset
+| **Load32** | 14 | LoadI | opcode + Expr&lt;I32&gt; type-specific heap index
+| **LoadOff32** | 15 | LoadWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset
+| **Store8** | 16 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> value
+| **StoreOff8** | 17 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset + Expr<I32> value
+| **Store16** | 18 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> value
+| **StoreOff16** | 19 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset + Expr<I32> value
+| **Store32** | 20 | StoreI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> value
+| **StoreOff32** | 21 | StoreWithOffsetI | opcode + Expr&lt;I32&gt; type-specific heap index + Expr<I32> heap offset + Expr<I32> value
+| **CallInt** | 22 | CallInternalI32 | opcode + varint function declaration index + Expr&lt;argument type&gt; for each argument
+| **CallInd** | 23 | CallIndirectI32 | opcode + varint function pointer table index + Expr&lt;I32&gt; element index + Expr<argument type> for each argument
+| **CallImp** | 24 | CallImportI32 | opcode + varint function import signature index + Expr&lt;argument type&gt; for each argument
+| **Cond** | 25 | ConditionalI32 | opcode + Expr&lt;I32&gt; condition + Expr<I32> then + Expr<I32> else
+| **Comma** | 26 | CommaI32 | opcode + byte return type + Expr&lt;return type&gt; + Expr<I32>
+| **FromF32** | 27 | UnaryF32 | opcode + Expr&lt;F32&gt;
+| **FromF64** | 28 | UnaryF64 | opcode + Expr&lt;F64&gt;
+| **Neg** | 29 | UnaryI32 | opcode + Expr&lt;I32&gt;
+| **Add** | 30 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **Sub** | 31 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **Mul** | 32 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **SDiv** | 33 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **UDiv** | 34 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **SMod** | 35 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **UMod** | 36 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **BitNot** | 37 | UnaryI32 | opcode + Expr&lt;I32&gt;
+| **BitOr** | 38 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **BitAnd** | 39 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **BitXor** | 40 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **Lsh** | 41 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **ArithRsh** | 42 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **LogicRsh** | 43 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **Clz** | 44 | UnaryI32 | opcode + Expr&lt;I32&gt;
+| **LogicNot** | 45 | UnaryI32 | opcode + Expr&lt;I32&gt;
+| **EqI32** | 46 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **EqF32** | 47 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
+| **EqF64** | 48 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+| **NEqI32** | 49 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **NEqF32** | 50 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
+| **NEqF64** | 51 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+| **SLeThI32** | 52 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **ULeThI32** | 53 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **LeThF32** | 54 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
+| **LeThF64** | 55 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+| **SLeEqI32** | 56 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **ULeEqI32** | 57 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **LeEqF32** | 58 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
+| **LeEqF64** | 59 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+| **SGrThI32** | 60 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **UGrThI32** | 61 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **GrThF32** | 62 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
+| **GrThF64** | 63 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+| **SGrEqI32** | 64 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **UGrEqI32** | 65 | BinaryI32 | opcode + Expr&lt;I32&gt; + Expr<I32>
+| **GrEqF32** | 66 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
+| **GrEqF64** | 67 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+| **SMin** | 68 | MultiaryI32 | opcode + varint count + count * Expr&lt;I32&gt;
+| **UMin** | 69 | MultiaryI32 | opcode + varint count + count * Expr&lt;I32&gt;
+| **SMax** | 70 | MultiaryI32 | opcode + varint count + count * Expr&lt;I32&gt;
+| **UMax** | 71 | MultiaryI32 | opcode + varint count + count * Expr&lt;I32&gt;
+| **Abs** | 72 | UnaryI32 | opcode + Expr&lt;I32&gt;
+
 ### Opcode with Imm
 
-* **LitPool** = 0
-   
-* **LitImm** = 1
-   
-* **GetLoc** = 2
-   
-* **Reserved** = 3
-   
+| Name | Code | Behavior | Description
+|------|------|----------|-------------
+| **LitPool** | 0 | ConstantI32 | opcode + I32 constant index
+| **LitImm** | 1 | LiteralI32 | opcode + varint/imm value
+| **GetLoc** | 2 | GetLocalI32 | opcode + local I32 variable index
+
 Expr&lt;F32&gt;
 -----
 
-### Opcode only
+### Opcode without Imm
 
-* **LitPool** = 0
-   
-* **LitImm** = 1
-   
-* **GetLoc** = 2
-   
-* **GetGlo** = 3
-   
-* **SetLoc** = 4
-   
-* **SetGlo** = 5
-   
-* **Load** = 6
-   
-* **LoadOff** = 7
-   
-* **Store** = 8
-   
-* **StoreOff** = 9
-   
-* **CallInt** = 10
-   
-* **CallInd** = 11
-   
-* **Cond** = 12
-   
-* **Comma** = 13
-   
-* **FromS32** = 14
-   
-* **FromU32** = 15
-   
-* **FromF64** = 16
-   
-* **Neg** = 17
-   
-* **Add** = 18
-   
-* **Sub** = 19
-   
-* **Mul** = 20
-   
-* **Div** = 21
-   
-* **Abs** = 22
-   
-* **Ceil** = 23
-   
-* **Floor** = 24
-   
-* **Sqrt** = 25
-   
+| Name | Code | Behavior | Description
+|------|------|----------|-------------
+| **LitPool** | 0 | ConstantF32 | opcode + F32 constant index
+| **LitImm** | 1 | LiteralF32 | opcode + float value
+| **GetLoc** | 2 | GetLocalF32 | opcode + local F32 variable index
+| **GetGlo** | 3 | GetGlobalF32 | opcode + global F32 variable index
+| **SetLoc** | 4 | SetLocalF32 | opcode + local F32 variable index + Expr&lt;F32&gt;
+| **SetGlo** | 5 | SetGlobalF32 | opcode + global F32 variable index + Expr&lt;F32&gt;
+| **Load** | 6 | LoadF32 | opcode + Expr&lt;I32&gt; F32 heap index
+| **LoadOff** | 7 | LoadWithOffsetF32 | opcode + Expr&lt;I32&gt; F32 heap index + Expr<I32> heap offset
+| **Store** | 8 | StoreF32 | opcode + Expr&lt;I32&gt; F32 heap index + Expr<F32> value
+| **StoreOff** | 9 | StoreWithOffsetF32 | opcode + Expr&lt;I32&gt; F32 heap index + Expr<I32> heap offset + Expr<F32> value
+| **CallInt** | 10 | CallInternalF32 | opcode + varint function declaration index + Expr&lt;argument type&gt; for each argument
+| **CallInd** | 11 | CallIndirectF32 | opcode + varint function pointer table index + Expr&lt;I32&gt; element index + Expr<argument type> for each argument
+| **Cond** | 12 | ConditionalF32 | opcode + Expr&lt;I32&gt; condition + Expr<F32> then + Expr<F32> else
+| **Comma** | 13 | CommaF32 | opcode + byte return type + Expr&lt;return type&gt; + Expr<F32>
+| **FromS32** | 14 | UnaryI32 | opcode + Expr&lt;I32&gt;
+| **FromU32** | 15 | UnaryI32 | opcode + Expr&lt;I32&gt;
+| **FromF64** | 16 | UnaryF64 | opcode + Expr&lt;F64&gt;
+| **Neg** | 17 | UnaryF32 | opcode + Expr&lt;F32&gt;
+| **Add** | 18 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
+| **Sub** | 19 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
+| **Mul** | 20 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
+| **Div** | 21 | BinaryF32 | opcode + Expr&lt;F32&gt; + Expr<F32>
+| **Abs** | 22 | UnaryF32 | opcode + Expr&lt;F32&gt;
+| **Ceil** | 23 | UnaryF32 | opcode + Expr&lt;F32&gt;
+| **Floor** | 24 | UnaryF32 | opcode + Expr&lt;F32&gt;
+| **Sqrt** | 25 | UnaryF32 | opcode + Expr&lt;F32&gt;
+
 ### Opcode with Imm
 
-* **LitPool** = 0
-   
-* **GetLoc** = 1
-   
-* **Reserved0** = 2
-   
-* **Reserved1** = 3
-   
+| Name | Code | Behavior | Description
+|------|------|----------|-------------
+| **LitPool** | 0 | ConstantF32 | opcode + F32 constant index
+| **GetLoc** | 1 | GetLocalF32 | opcode + local F32 variable index
+
 Expr&lt;F64&gt;
 -----
 
-### Opcode only
+### Opcode without Imm
 
-* **LitPool** = 0
-   
-* **LitImm** = 1
-   
-* **GetLoc** = 2
-   
-* **GetGlo** = 3
-   
-* **SetLoc** = 4
-   
-* **SetGlo** = 5
-   
-* **Load** = 6
-   
-* **LoadOff** = 7
-   
-* **Store** = 8
-   
-* **StoreOff** = 9
-   
-* **CallInt** = 10
-   
-* **CallInd** = 11
-   
-* **CallImp** = 12
-   
-* **Cond** = 13
-   
-* **Comma** = 14
-   
-* **FromS32** = 15
-   
-* **FromU32** = 16
-   
-* **FromF32** = 17
-   
-* **Neg** = 18
-   
-* **Add** = 19
-   
-* **Sub** = 20
-   
-* **Mul** = 21
-   
-* **Div** = 22
-   
-* **Mod** = 23
-   
-* **Min** = 24
-   
-* **Max** = 25
-   
-* **Abs** = 26
-   
-* **Ceil** = 27
-   
-* **Floor** = 28
-   
-* **Sqrt** = 29
-   
-* **Cos** = 30
-   
-* **Sin** = 31
-   
-* **Tan** = 32
-   
-* **ACos** = 33
-   
-* **ASin** = 34
-   
-* **ATan** = 35
-   
-* **ATan2** = 36
-   
-* **Exp** = 37
-   
-* **Ln** = 38
-   
-* **Pow** = 39
-   
+| Name | Code | Behavior | Description
+|------|------|----------|-------------
+| **LitPool** | 0 | ConstantF64 | opcode + F64 constant index
+| **LitImm** | 1 | LiteralF64 | opcode + double value
+| **GetLoc** | 2 | GetLocalF64 | opcode + local F64 variable index
+| **GetGlo** | 3 | GetGlobalF64 | opcode + global F64 variable index
+| **SetLoc** | 4 | SetLocalF64 | opcode + local F64 variable index + Expr&lt;F64&gt;
+| **SetGlo** | 5 | SetGlobalF64 | opcode + global F64 variable index + Expr&lt;F64&gt;
+| **Load** | 6 | LoadF64 | opcode + Expr&lt;I32&gt; F64 heap index
+| **LoadOff** | 7 | LoadWithOffsetF64 | opcode + Expr&lt;I32&gt; F64 heap index + Expr<I32> heap offset
+| **Store** | 8 | StoreF64 | opcode + Expr&lt;I32&gt; F64 heap index + Expr<F64> value
+| **StoreOff** | 9 | StoreWithOffsetF64 | opcode + Expr&lt;I32&gt; F64 heap index + Expr<I32> heap offset + Expr<F64> value
+| **CallInt** | 10 | CallInternalF64 | opcode + varint function declaration index + Expr&lt;argument type&gt; for each argument
+| **CallInd** | 11 | CallIndirectF64 | opcode + varint function pointer table index + Expr&lt;I32&gt; element index + Expr<argument type> for each argument
+| **CallImp** | 12 | CallImportF64 | opcode + varint function import signature index + Expr&lt;argument type&gt; for each argument
+| **Cond** | 13 | ConditionalF64 | opcode + Expr&lt;I32&gt; condition + Expr<F64> then + Expr<F64> else
+| **Comma** | 14 | CommaF64 | opcode + byte return type + Expr&lt;return type&gt; + Expr<F64>
+| **FromS32** | 15 | UnaryI32 | opcode + Expr&lt;I32&gt;
+| **FromU32** | 16 | UnaryI32 | opcode + Expr&lt;I32&gt;
+| **FromF32** | 17 | UnaryF32 | opcode + Expr&lt;F32&gt;
+| **Neg** | 18 | UnaryF64 | opcode + Expr&lt;F64&gt;
+| **Add** | 19 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+| **Sub** | 20 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+| **Mul** | 21 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+| **Div** | 22 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+| **Mod** | 23 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+| **Min** | 24 | MultiaryF64 | opcode + varint count + count * Expr&lt;F64&gt;
+| **Max** | 25 | MultiaryF64 | opcode + varint count + count * Expr&lt;F64&gt;
+| **Abs** | 26 | UnaryF64 | opcode + Expr&lt;F64&gt;
+| **Ceil** | 27 | UnaryF64 | opcode + Expr&lt;F64&gt;
+| **Floor** | 28 | UnaryF64 | opcode + Expr&lt;F64&gt;
+| **Sqrt** | 29 | UnaryF64 | opcode + Expr&lt;F64&gt;
+| **Cos** | 30 | UnaryF64 | opcode + Expr&lt;F64&gt;
+| **Sin** | 31 | UnaryF64 | opcode + Expr&lt;F64&gt;
+| **Tan** | 32 | UnaryF64 | opcode + Expr&lt;F64&gt;
+| **ACos** | 33 | UnaryF64 | opcode + Expr&lt;F64&gt;
+| **ASin** | 34 | UnaryF64 | opcode + Expr&lt;F64&gt;
+| **ATan** | 35 | UnaryF64 | opcode + Expr&lt;F64&gt;
+| **ATan2** | 36 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+| **Exp** | 37 | UnaryF64 | opcode + Expr&lt;F64&gt;
+| **Ln** | 38 | UnaryF64 | opcode + Expr&lt;F64&gt;
+| **Pow** | 39 | BinaryF64 | opcode + Expr&lt;F64&gt; + Expr<F64>
+
 ### Opcode with Imm
 
-* **LitPool** = 0
-   
-* **GetLoc** = 1
-   
-* **Reserved0** = 2
-   
-* **Reserved1** = 3
-   
+| Name | Code | Behavior | Description
+|------|------|----------|-------------
+| **LitPool** | 0 | ConstantF64 | opcode + F64 constant index
+| **GetLoc** | 1 | GetLocalF64 | opcode + local F64 variable index
+
 Expr&lt;Void&gt;
 -----
 
-### Opcode only
+### Opcode without Imm
 
-* **CallInt** = 0
-   
-* **CallInd** = 1
-   
-* **CallImp** = 2
-   
+| Name | Code | Behavior | Description
+|------|------|----------|-------------
+| **CallInt** | 0 | CallInternalVoid | opcode + varint function declaration index + Expr&lt;argument type&gt; for each argument
+| **CallInd** | 1 | CallIndirectVoid | opcode + varint function pointer table index + Expr&lt;I32&gt; element index + Expr<argument type> for each argument
+| **CallImp** | 2 | CallImportVoid | opcode + varint function import signature index + Expr&lt;argument type&gt; for each argument
