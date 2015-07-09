@@ -9,8 +9,8 @@ The reader is a writable stream and as such emits what it processes as events, j
 * **constants** (nI32:*number*, nF32:*number*, nF64:*number*)  
   Indicates that the constant section is being processed, emitting the number of constants in the assembly by type.
 
-* **constant** (constant:*Constant*, index:*number*)  
-  Indicates that a constant has been processed, emitting it and its index in its respective pool.
+* **constant** (constant:*Constant*)  
+  Indicates that a constant has been processed, emitting it.
 
 * **constantsEnd**  
   Indicates that processing of constant is complete.
@@ -18,8 +18,8 @@ The reader is a writable stream and as such emits what it processes as events, j
 * **functionSignatures** (count:*number*)  
   Indicates that the function signature section is being processed, emitting the number of signatures in the assembly.
 
-* **functionSignature** (signature:*FunctionSignature*, index:*number*)  
-  Indicates that a function signature has been processed, emitting it and its global index.
+* **functionSignature** (signature:*FunctionSignature*)  
+  Indicates that a function signature has been processed, emitting it.
 
 * **functionSignaturesEnd**  
   Indicates that processing of function signatures is complete.
@@ -27,8 +27,8 @@ The reader is a writable stream and as such emits what it processes as events, j
 * **functionImports** (count:*number*, signatureCount:*number*)  
   Indicates that function imports are being processed, emitting the number of function imports and referenced signatures in the assembly.
 
-* **functionImport** (import:*FunctionImport*, index:*number*)  
-  Indicates that a function import has been processed, emitting it and its global index.
+* **functionImport** (import:*FunctionImport*)  
+  Indicates that a function import has been processed, emitting it.
 
 * **functionImportsEnd**  
   Indicates that processing of function imports is complete.
@@ -36,14 +36,14 @@ The reader is a writable stream and as such emits what it processes as events, j
 * **globalVariables** (nI32zero:*number*, nF32zero:*number*, nF64zero:*number*, nI32import:*number*, nF32import:*number*, nF64import:*number*)  
   Indicates that global variables are being processed, emitting the number of variables of each type initialized with zero or from an import.
 
-* **globalVariable** (variable:*GlobalVariable*, index:*number*)  
-  Indicates that a global variable has been processed, emitting it and its global index.
+* **globalVariable** (variable:*GlobalVariable*)  
+  Indicates that a global variable has been processed, emitting it.
 
 * **functionDeclarations** (count:*number*)  
   Indicates that function declarations are being processed, emitting the number of declarations in the assembly.
 
-* **functionDeclaration** (declaration:*FunctionDeclaration*, index:*number*)  
-  Indicates that a function declaration has been processed, emitting it and its global index.
+* **functionDeclaration** (declaration:*FunctionDeclaration*)  
+  Indicates that a function declaration has been processed, emitting it.
 
 * **functionDeclarationsEnd**  
   Indicates that processing of function declarations is complete.
@@ -51,8 +51,8 @@ The reader is a writable stream and as such emits what it processes as events, j
 * **functionPointerTables** (count:*number*)  
   Indicates that function pointer tables are being processed, emitting the number of tables in the assembly.
 
-* **functionPointerTable** (table:*FunctionPointerTable*, index:*number*)  
-  Indicates that a function pointer table has been processed, emitting it and its global index.
+* **functionPointerTable** (table:*FunctionPointerTable*)  
+  Indicates that a function pointer table has been processed, emitting it.
 
 * **functionPointerTablesEnd**  
   Indicates that processing of function pointer tables is complete.
@@ -60,11 +60,11 @@ The reader is a writable stream and as such emits what it processes as events, j
 * **functionDefinitions** (count:*number*)  
   Indicates that function definitions are being processed, emitting the number of definitions in the assembly (which is the number of declarations).
 
-* **functionDefinitionPre** (definition:*FunctionDefinition*, index:*number*)  
-  Indicates that a function definition header has been processed (knowing the number of local variables), emitting it and its global index (which is the declaration's).
+* **functionDefinitionPre** (definition:*FunctionDefinition*)  
+  Indicates that a function definition header has been processed (knowing the number of local variables), emitting it.
 
-* **functionDefinition** (definition:*FunctionDefinition*, index:*number*)  
-  Indicates that a function definition has been processed including its function body (the AST), emitting it and its global index (which is the declaration's).
+* **functionDefinition** (definition:*FunctionDefinition*)  
+  Indicates that a function definition has been processed including its function body (the AST), emitting it.
 
 * **functionDefinitionsEnd**  
   Indicates that processing of function definitions is complete.
