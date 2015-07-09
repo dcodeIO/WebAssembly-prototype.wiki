@@ -1,0 +1,1 @@
+The writer emits the same events as the [Reader](Reader), just before writing of the emitted structure begins.
